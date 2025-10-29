@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Presentación</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .slide {
+      display: none;
+      text-align: center;
+      max-width: 80%;
+    }
+    .slide.active {
+      display: block;
+      animation: fade 0.8s;
+    }
+    h1 { font-size: 3em; margin-bottom: 20px; }
+    p { font-size: 1.5em; }
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .controls {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+    }
+    button {
+      background: #444;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      margin: 0 5px;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #666; }
+  </style>
+</head>
+<body>
+
+  <!-- Diapositivas -->
+  <div class="slide active">
+    <h1>Hola soy Laura</h1>
+    <p>Soy estudiante de robotica en Villa Gesell.</p>
+  </div>
+  <div class="slide">
+    <h1>Objetivos</h1>
+    <p>• Explicar el proyecto<br>• Mostrar resultados<br>• Resolver dudas</p>
+  </div>
+  <div class="slide">
+    <h1>Conclusiones</h1>
+    <p>Estos son los puntos más importantes que aprendimos.</p>
+  </div>
+  <div class="slide">
+    <h1>Gracias</h1>
+    <p>¿Preguntas?</p>
+  </div>
+
+  <!-- Controles -->
+  <div class="controls">
+    <button onclick="prevSlide()">◀ Anterior</button>
+    <button onclick="nextSlide()">Siguiente ▶</button>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(n) {
+      slides[current].classList.remove("active");
+      current = (n + slides.length) % slides.length;
+      slides[current].classList.add("active");
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    // Controles con teclado
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === " ") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+  </script>
+</body>
+</html>
